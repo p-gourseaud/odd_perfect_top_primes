@@ -1,0 +1,21 @@
+name = "odd_perfect_top_primes"
+version = "0.1.0"
+keywords = ["math", "number-theory", "perfect-numbers", "odd-perfect-numbers"]
+defaultTargets = ["Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "Proofs"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

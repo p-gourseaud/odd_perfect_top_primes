@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "odd_perfect_top_two_primes_prod_lt",
+    "odd_perfect_top_three_primes_prod_lt",
+    "odd_perfect_sqfree_gen_largest_prime_lt",
+    "descartesSpoof_violates_sqfree_gen_8_25"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
