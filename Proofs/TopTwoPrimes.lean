@@ -8,20 +8,18 @@ import Mathlib.Tactic.Ring
 /-!
 # Unconditional Upper Bounds on the Top Two Prime Factors of an Odd Perfect Number
 
-Completely proves over `ℕ` (elementary, unconditional, zero external assumptions):
+Unconditional formalization (over `ℕ` with `decide`/`norm_num` finite checks and importing
+`Proofs.TopPrimesEngine` / `Proofs.SylvesterOmega`; zero real numbers and zero external
+assumptions):
 
 1. **`odd_perfect_top_two_primes_prod_lt`**:
    `(nthLargestPrimeFactor n 1 * nthLargestPrimeFactor n 2) ^ 25 < 2 ^ 25 * n ^ 12`
    (unconditional improvement on the product `P₁(n) * P₂(n)` to exponent `12 / 25 = 0.48`).
-2. **`odd_perfect_top_two_primes_prod_lt_15_31`**:
-   `(nthLargestPrimeFactor n 1 * nthLargestPrimeFactor n 2) ^ 31 < 2 ^ 31 * n ^ 15`.
-3. **`odd_perfect_alpha_one_sqfree_gen_largest_prime_lt`** and Mathlib-only
+2. **`odd_perfect_alpha_one_sqfree_gen_largest_prime_lt`** and Mathlib-only
    **`odd_perfect_sqfree_gen_largest_prime_lt`**:
    whenever `n = p * m ^ 2` with a squarefree-component Euler generator `q ∣ m`
    (`m.factorization q = 1` and `p ∣ q ^ 2 + q + 1`), we have
    `nthLargestPrimeFactor n 1 ^ 25 < 2 ^ 25 * n ^ 8` (exponent `8 / 25 = 0.32 < 1 / 3`).
-4. **`descartesSpoof_top_two_primes_filter`**:
-   anti-spoof verification on Descartes' spoof `198585576189 = 3² · 7² · 11² · 13² · 22021`.
 -/
 
 public section
@@ -958,13 +956,6 @@ theorem odd_perfect_top_two_primes_prod_lt (n : ℕ) (hodd : Odd n) (hperf : Nat
     · exact top_two_case1_both_non_euler_t2p hodd hperf P hP₁_mem hP₁_pr hP₁_od
         hP₂_mem hP₂_pr hP₂_od hP₂_lt_P₁ hP₁_eq hP₂_eq
 
-/-- **[Corollary 2 — Exponent `15 / 31` bound on `P₁(n) * P₂(n)`]**:
-Immediate exponent-lifting corollary `(P₁(n) * P₂(n)) ^ 31 < 2 ^ 31 * n ^ 15`. -/
-theorem odd_perfect_top_two_primes_prod_lt_15_31 (n : ℕ) (hodd : Odd n) (hperf : Nat.Perfect n) :
-    (nthLargestPrimeFactor n 1 * nthLargestPrimeFactor n 2) ^ 31 < 2 ^ 31 * n ^ 15 :=
-  pow_lift_two_bound hperf.2 (by decide) (odd_perfect_top_two_primes_prod_lt n hodd hperf)
-    (by decide)
-
 /-- **[Main Theorem 3a — Largest prime factor under a squarefree Euler generator (`α = 1`)]**:
 If `P.α = 1` and `q ∈ P.m.primeFactors` satisfies `P.m.factorization q = 1` and
 `P.p ∣ q ^ 2 + q + 1`, then `P₁(n) ^ 25 < 2 ^ 25 * n ^ 8` (exponent `8 / 25 < 1 / 3`). -/
@@ -1049,25 +1040,5 @@ theorem odd_perfect_sqfree_gen_largest_prime_lt (n p m q : ℕ) (hodd : Odd n)
   subst hp_eq
   rw [hm_eq] at hq he1
   exact odd_perfect_alpha_one_sqfree_gen_largest_prime_lt n hodd hperf P hα1 hq he1 hp_dvd
-
-/-! ### Block 3 — Anti-spoof witness on Descartes' spoof -/
-
-/-- Descartes' odd spoof `198585576189 = 3² · 7² · 11² · 13² · 22021` strictly violates the
-`8 / 25` bound at its composite pseudo-Euler factor `22021 = 19² · 61`, which divides none of
-`q ^ 2 + q + 1` for `q ∈ {3, 7, 11, 13}`. -/
-theorem descartesSpoof_violates_sqfree_gen_8_25 :
-    2 ^ 25 * (198585576189 : ℕ) ^ 8 < 22021 ^ 25 ∧
-    ¬ Nat.Prime 22021 ∧
-    ∀ q ∈ ({3, 7, 11, 13} : Finset ℕ), ¬ (22021 ∣ (q ^ 2 + q + 1)) := by
-  have hlt : 2 ^ 25 * (198585576189 : ℕ) ^ 8 < 22021 ^ 25 := by norm_num
-  have hnp : ¬ Nat.Prime 22021 := by
-    intro hp
-    have h := hp.eq_one_or_self_of_dvd 61 ⟨361, by norm_num⟩
-    omega
-  have hndvd : ∀ q ∈ ({3, 7, 11, 13} : Finset ℕ), ¬ (22021 ∣ (q ^ 2 + q + 1)) := by
-    intro q hq
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hq
-    rcases hq with rfl | rfl | rfl | rfl <;> norm_num
-  exact ⟨hlt, hnp, hndvd⟩
 
 end Proofs

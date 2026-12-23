@@ -11,8 +11,6 @@ public import Mathlib.NumberTheory.Divisors
 # Proof of Euler's Theorem on Odd Perfect Numbers
 
 Self-contained proof of Euler's odd perfect number theorem (1747 / pub. 1849).
-
-Cf. `literature/1849_Euler_Odd-Perfect-Form.md`.
 -/
 
 public section

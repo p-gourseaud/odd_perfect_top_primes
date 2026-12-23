@@ -8,14 +8,17 @@ import Proofs.TopTwoPrimes
 import Proofs.TopThreePrimes
 
 /-!
-# Solution — Unconditional Exponent Breakthroughs on the Top Prime Factors of Odd Perfect Numbers
+# Solution — Unconditional Upper Bounds on the Largest Prime Factors of Odd Perfect Numbers
 
-Discharges all four theorems of `Challenge.lean` using only standard axioms
-`[propext, Quot.sound, Classical.choice]` and pure `ℕ` arithmetic (no real numbers, no
-external assumptions).
+Discharges all three theorems of `Challenge.lean` using only standard axioms
+`[propext, Quot.sound, Classical.choice]`, combining elementary `ℕ` arithmetic,
+finite-field modular arithmetic in `ZMod` (in `Proofs/SylvesterOmega.lean`), and
+`decide`/`norm_num` finite case checks (with no real numbers and no external hypotheses).
 -/
 
 public section
+
+namespace OddPerfectTopPrimes
 
 theorem odd_perfect_top_two_primes_prod_lt (n : ℕ) (hodd : Odd n) (hperf : Nat.Perfect n) :
     (((n.primeFactors.sort (· ≥ ·)).getD 0 0) *
@@ -35,10 +38,6 @@ theorem odd_perfect_sqfree_gen_largest_prime_lt (n p m q : ℕ) (hodd : Odd n)
     ((n.primeFactors.sort (· ≥ ·)).getD 0 0) ^ 25 < 2 ^ 25 * n ^ 8 :=
   Proofs.odd_perfect_sqfree_gen_largest_prime_lt n p m q hodd hperf hp hcop hn_eq hq he1 hp_dvd
 
-theorem descartesSpoof_violates_sqfree_gen_8_25 :
-    2 ^ 25 * (198585576189 : ℕ) ^ 8 < 22021 ^ 25 ∧
-    ¬ Nat.Prime 22021 ∧
-    ∀ q ∈ ({3, 7, 11, 13} : Finset ℕ), ¬ (22021 ∣ (q ^ 2 + q + 1)) :=
-  Proofs.descartesSpoof_violates_sqfree_gen_8_25
+end OddPerfectTopPrimes
 
 end

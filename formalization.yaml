@@ -2,27 +2,28 @@
 version: "v0.4"
 
 project:
-  name: "Unconditional Exponent Breakthroughs on the Top Prime Factors of Odd Perfect Numbers (12/25 for P₁P₂, 29/50 for P₁P₂P₃, and 8/25 for P₁ under a Squarefree Euler Generator)"
+  name: "Unconditional Upper Bounds on the Products of the Two and Three Largest Prime Factors of Odd Perfect Numbers"
   description: >-
-    Unconditional Lean 4 + Mathlib proof purely over natural-number arithmetic
-    (zero real numbers, zero square roots, zero external hypotheses) lowering
-    the published unconditional upper-bound exponents on the largest prime
-    factors P_1(n) > P_2(n) > P_3(n) of any odd perfect number n by a full
-    1/50 = 0.02: (1) (P_1(n) * P_2(n))^25 < 2^25 * n^12 (exponent 12/25 = 0.48,
-    strictly improving Zelinsky's 2019 IJNT exponent 1/2 = 0.50);
+    Unconditional Lean 4 + Mathlib formalization of three upper bounds on the
+    largest distinct prime factors P_1(n) > P_2(n) > P_3(n) of any odd perfect
+    number n, stated directly over standard Mathlib natural-number definitions
+    with zero custom definitions and zero external hypotheses:
+    (1) (P_1(n) * P_2(n))^25 < 2^25 * n^12 (exponent 12/25 = 0.48, lowering
+    Zelinsky's 2019 IJNT exponent 1/2 = 0.50 in 6^(1/4) n^(1/2) by 1/50 and
+    strictly sharper for all n >= 211159);
     (2) (P_1(n) * P_2(n) * P_3(n))^50 < 2^50 * n^29 (exponent 29/50 = 0.58,
-    strictly improving Bibby–Vyncke–Zelinsky's 2021 Integers exponent 3/5 = 0.60);
-    (3) P_1(n)^25 < 2^25 * n^8 (exponent 8/25 = 0.32 < 1/3, breaking Acquaah
-    and Konyagin's 2012 IJNT 1/3 barrier whenever n = p * m^2 admits a
-    squarefree-component Euler generator q || m with p | q^2 + q + 1); and
-    (4) an explicit anti-spoof witness on Descartes' odd spoof
-    198585576189 = 3^2 * 7^2 * 11^2 * 13^2 * 22021, which strictly violates the
-    8/25 bound at its composite pseudo-Euler factor 22021 = 19^2 * 61 (by a
-    factor exceeding 4.5 * 10^10) and fails single-generator divisibility for
-    all q in {3, 7, 11, 13}. The proof uses only Euler's form, Sylvester's
-    ω(n) >= 5, Acquaah–Konyagin's bounds, a joint q^(f+g)-divisibility engine
-    eliminating Configuration B (r^2 || (p+1)/2, q | r^2 + r + 1), and a 5-case
-    pure-ℕ integer parity-elimination engine proving q < 2 t^4.
+    lowering Bibby–Vyncke–Zelinsky's 2021 Integers exponent 3/5 = 0.60 in
+    (2n)^(3/5) by 1/50 and strictly sharper for all n > 2^20); and
+    (3) P_1(n)^25 < 2^25 * n^8 (exponent 8/25 = 0.32 < 1/3, lowering Acquaah
+    and Konyagin's 2012 IJNT exponent 1/3 in (3n)^(1/3) and strictly sharper
+    for all n >= 44588032274 whenever n = p * m^2 with p prime, gcd(p, m) = 1,
+    and a prime factor q ∈ m.primeFactors satisfying m.factorization q = 1 and
+    p | q^2 + q + 1). The proof combines Euler's form, Sylvester's 105 ∤ n and
+    ω(n) >= 5 (proved using finite-field ZMod modular arithmetic and decide
+    case checks), Acquaah–Konyagin's bounds, a joint q^(f+g)-divisibility
+    engine for Configuration B (r^2 | (p+1)/2, q | r^2 + r + 1), a 5-subcase
+    integer parity-elimination proof of q < 2 t^4 over ℕ (no real numbers),
+    and decide/norm_num finite arithmetic checks.
   authors:
     - "Pierre Gourseaud"
   license: "Apache-2.0"
@@ -44,9 +45,8 @@ sources:
       files strategy/Strategy/Proofs/TopPrimesEngine.lean, TopTwoPrimes.lean,
       and TopThreePrimes.lean, declarations
       Strategy.Proofs.odd_perfect_top_two_primes_prod_lt,
-      Strategy.Proofs.odd_perfect_top_three_primes_prod_lt,
-      Strategy.Proofs.odd_perfect_sqfree_gen_largest_prime_lt, and
-      Strategy.Proofs.descartesSpoof_top_two_primes_filter; also archived at
+      Strategy.Proofs.odd_perfect_top_three_primes_prod_lt, and
+      Strategy.Proofs.odd_perfect_sqfree_gen_largest_prime_lt; also archived at
       https://doi.org/10.5281/zenodo.25443766
     relationship: adapts
     license: "Apache-2.0"
@@ -58,7 +58,20 @@ sources:
       dependency closure (Euler, Sylvester, AcquaahKonyagin, SylvesterOmega,
       Helpers, TopPrimesEngine, TopTwoPrimes, TopThreePrimes) for
       Challenge/Solution verification via lake comparator and Palomar
-      registration.
+      registration. Literature compared against Sylvester (1888),
+      Acquaah–Konyagin (2012), Zelinsky (2019), and Bibby–Vyncke–Zelinsky
+      (2021); no claim of exhaustive literature coverage beyond these cited
+      works is made.
+  - title: "Sur les nombres dits de Hamilton; Sur les nombres parfaits"
+    authors:
+      - "James Joseph Sylvester"
+    type: paper
+    location: "C. R. Acad. Sci. Paris 106 (1888), 403–405 and 522–526"
+    relationship: background
+    note: >-
+      Proved 105 ∤ n and ω(n) >= 5 for odd perfect numbers; formalized in
+      Proofs/Sylvester.lean and Proofs/SylvesterOmega.lean to ensure
+      P_1(n) > P_2(n) > P_3(n) >= 3 and ω(m') >= 3.
   - title: "On prime factors of odd perfect numbers"
     authors:
       - "Peter Acquaah"
@@ -69,7 +82,7 @@ sources:
     relationship: background
     note: >-
       Proved P_1(n) < (3n)^(1/3) for the largest prime factor of an odd perfect
-      number; formalized in Proofs/AcquaahKonyagin.lean and broken to exponent
+      number; formalized in Proofs/AcquaahKonyagin.lean and lowered to exponent
       8/25 = 0.32 in the squarefree Euler generator regime (α = 1, e_q = 1).
   - title: "Upper bounds on the second largest prime factor of an odd perfect number"
     authors:
@@ -80,7 +93,7 @@ sources:
     relationship: background
     note: >-
       Proved P_2(n) < (2n)^(1/5) and P_1(n) P_2(n) < 6^(1/4) n^(1/2); the
-      product exponent 1/2 = 0.50 is strictly lowered here to 12/25 = 0.48.
+      product exponent 1/2 = 0.50 is lowered here to 12/25 = 0.48.
   - title: "On the third largest prime divisor of an odd perfect number"
     authors:
       - "Sean Bibby"
@@ -92,8 +105,7 @@ sources:
     relationship: background
     note: >-
       Proved P_3(n) < (2n)^(1/6) and P_1(n) P_2(n) P_3(n) < (2n)^(3/5); the
-      triple-product exponent 3/5 = 0.60 is strictly lowered here to
-      29/50 = 0.58.
+      triple-product exponent 3/5 = 0.60 is lowered here to 29/50 = 0.58.
 
 related_formalizations:
   - id: "https://github.com/p-gourseaud/perfect-number"
@@ -106,15 +118,15 @@ related_formalizations:
 
 status:
   scope: >-
-    Complete, unconditional Lean 4 proof purely over ℕ of four statements
-    expressed directly over Mathlib definitions (Nat.Perfect, Odd,
+    Complete, unconditional Lean 4 proof of three statements expressed directly
+    over ℕ using exclusively standard Mathlib definitions (Nat.Perfect, Odd,
     Nat.primeFactors, Finset.sort, List.getD, Nat.Prime, Nat.Coprime,
-    Nat.factorization, Finset):
+    Nat.factorization):
     (1) (P_1(n) * P_2(n))^25 < 2^25 * n^12 for every odd perfect number n;
     (2) (P_1(n) * P_2(n) * P_3(n))^50 < 2^50 * n^29 for every odd perfect number n;
-    (3) P_1(n)^25 < 2^25 * n^8 whenever n = p * m^2 has a squarefree-component
-    Euler generator q || m with p | q^2 + q + 1;
-    (4) anti-spoof witness on Descartes' odd spoof 198585576189.
+    (3) P_1(n)^25 < 2^25 * n^8 whenever n = p * m^2 with p prime, gcd(p, m) = 1,
+    and a prime factor q ∈ m.primeFactors satisfying m.factorization q = 1 and
+    p | q^2 + q + 1.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -122,22 +134,17 @@ status:
     - "Quot.sound"
     - "Classical.choice"
   main_results:
-    - declaration: "odd_perfect_top_two_primes_prod_lt"
+    - declaration: "OddPerfectTopPrimes.odd_perfect_top_two_primes_prod_lt"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: "comparator.json"
-    - declaration: "odd_perfect_top_three_primes_prod_lt"
+    - declaration: "OddPerfectTopPrimes.odd_perfect_top_three_primes_prod_lt"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: "comparator.json"
-    - declaration: "odd_perfect_sqfree_gen_largest_prime_lt"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-      comparator_config: "comparator.json"
-    - declaration: "descartesSpoof_violates_sqfree_gen_8_25"
+    - declaration: "OddPerfectTopPrimes.odd_perfect_sqfree_gen_largest_prime_lt"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -151,64 +158,75 @@ automation:
       tool_setup: >-
         Multi-role agentic Lean 4 workflow (mathematical strategist, SymPy and
         exact-Fraction counterexample/constant auditor, parallel Lean 4
-        formalizers, and independent 6-point auditor) gated by Lean v4.37.0
-        (-DwarningAsError=true) and 6-kernel lake comparator --paranoid.
+        formalizers, and independent auditor) gated by Lean v4.37.0
+        (-DwarningAsError=true) and verified mechanically by Lean's default
+        kernel, NanoDa, and con-ron via ./scripts/verify-comparator.sh
+        (lake comparator).
       cost:
         wall_time: "~2 hours end-to-end (discovery, symbolic verification, Lean formalization, and standalone extraction)"
         spend_usd: "subscription-based"
         hardware: "local Linux workstation + API inference"
       prompting_notes: >-
         Eliminates both (N^(1/3), N^(1/6)) extremal rays of Zelinsky's 1/2
-        bound and the 3/5 ray of Bibby–Vyncke–Zelinsky via (i) joint
-        q^(f+g)-divisibility in Identity 3 for Configuration B (covering both
-        g = 0 at 17/36 and g >= 1 at 7/15), and (ii) a square-root-free 5-case
-        parity-elimination proof of q < 2 t^4 over pure ℕ using Sylvester's
-        ω(m') >= 3.
+        bound and the 3/5 ray of Bibby–Vyncke–Zelinsky via (i) Sylvester's
+        ω(n) >= 5 proved with ZMod finite-field modular arithmetic,
+        interval_cases, and decide (Proofs/SylvesterOmega.lean), (ii) joint
+        q^(f+g)-divisibility in Proofs/TopPrimesEngine.lean (subcase_4b_bounds,
+        covering g = 0 and g >= 1), and (iii) a square-root-free 5-subcase
+        parity-elimination proof of q < 2 t^4 over ℕ (no real numbers) using
+        ω(m') >= 3 together with decide/norm_num finite arithmetic checks in
+        TopPrimesEngine, TopTwoPrimes, and TopThreePrimes.
   spend_usd: "subscription-based"
   notes: >-
     Developed by Pierre Gourseaud with substantial AI assistance (Gemini 4 via
-    Antigravity CLI). All proofs are deterministically checked by Lean's kernel
-    and independent checkers (lean4lean, NanoDa, con-leche, con-ron) via lake
-    comparator; Challenge.lean was audited manually against Mathlib definitions.
+    Antigravity CLI). Proofs were verified mechanically by Lean's default
+    kernel, NanoDa, and con-ron via ./scripts/verify-comparator.sh
+    (lake comparator); Challenge.lean was audited manually against Mathlib
+    definitions.
 
 fidelity:
   divergences: >-
     None. All advertised statements in Challenge.lean are stated directly over
     Mathlib's Nat.Perfect, Odd, (n.primeFactors.sort (· ≥ ·)).getD k 0,
     Nat.Prime, Nat.Coprime, and Nat.factorization with zero custom definitions
-    or weakened hypotheses.
+    or weakened hypotheses. Effective domain: under Odd n ∧ Nat.Perfect n,
+    Sylvester's theorem (ω(n) >= 5, proved in Proofs/SylvesterOmega.lean)
+    guarantees that n.primeFactors.sort (· ≥ ·) has length at least 5, so
+    .getD 0 0, .getD 1 0, and .getD 2 0 never hit the default value 0 and
+    yield strictly decreasing odd primes P_1(n) > P_2(n) > P_3(n) >= 3. In
+    Theorem 3, Odd n ∧ Nat.Perfect n ∧ p.Prime ∧ Nat.Coprime p m ∧ n = p * m^2
+    uniquely pins p as Euler's special prime with exponent α = 1, and
+    q ∈ m.primeFactors guarantees q.Prime ∧ q ∣ m ∧ m ≠ 0, excluding all
+    defaulted cases of m.factorization q.
 
 review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Statement surface (Challenge.lean, 64 lines) audited manually by the author
+    Statement surface (Challenge.lean, 72 lines) audited manually by the author
     for exact fidelity to Nat.Perfect and P_1(n) > P_2(n) > P_3(n); proofs
-    verified mechanically across six independent kernels via lake comparator
-    --paranoid. No external human peer review yet.
+    verified mechanically by Lean's default kernel, NanoDa, and con-ron via
+    ./scripts/verify-comparator.sh (lake comparator). No external human peer
+    review yet.
 
 alignment:
+  namespace: "OddPerfectTopPrimes"
   statements:
     - source: "Product of two largest prime factors: (P_1(n) * P_2(n))^25 < 2^25 * n^12"
-      lean: "odd_perfect_top_two_primes_prod_lt"
+      lean: "OddPerfectTopPrimes.odd_perfect_top_two_primes_prod_lt"
       module: "Solution"
       status: "proved"
-      note: "Unconditional exponent 12/25 = 0.48, strictly improving Zelinsky (2019, 1/2)."
+      note: "Unconditional exponent 12/25 = 0.48, lowering Zelinsky (2019, 6^(1/4) n^(1/2)) and strictly sharper for all n >= 211159."
     - source: "Product of three largest prime factors: (P_1(n) * P_2(n) * P_3(n))^50 < 2^50 * n^29"
-      lean: "odd_perfect_top_three_primes_prod_lt"
+      lean: "OddPerfectTopPrimes.odd_perfect_top_three_primes_prod_lt"
       module: "Solution"
       status: "proved"
-      note: "Unconditional exponent 29/50 = 0.58, strictly improving Bibby–Vyncke–Zelinsky (2021, 3/5)."
+      note: "Unconditional exponent 29/50 = 0.58, lowering Bibby–Vyncke–Zelinsky (2021, (2n)^(3/5)) and strictly sharper for all n > 2^20."
     - source: "Squarefree Euler generator bound: P_1(n)^25 < 2^25 * n^8"
-      lean: "odd_perfect_sqfree_gen_largest_prime_lt"
+      lean: "OddPerfectTopPrimes.odd_perfect_sqfree_gen_largest_prime_lt"
       module: "Solution"
       status: "proved"
-      note: "Unconditional exponent 8/25 = 0.32 < 1/3 whenever n = p m^2, q || m, p | q^2 + q + 1."
-    - source: "Anti-spoof witness on Descartes' odd spoof 198585576189"
-      lean: "descartesSpoof_violates_sqfree_gen_8_25"
-      module: "Solution"
-      status: "proved"
-      note: "Certifies 2^25 * 198585576189^8 < 22021^25, ¬ Prime 22021, and 22021 ∤ q^2+q+1 for q ∈ {3,7,11,13}."
+      note: "Unconditional exponent 8/25 = 0.32 < 1/3 whenever n = p m^2 (p prime, gcd(p,m) = 1), q ∈ m.primeFactors, m.factorization q = 1, and p | q^2 + q + 1; strictly sharper than Acquaah–Konyagin (2012, (3n)^(1/3)) for all n >= 44588032274."
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, lake comparator, and PalomarRegistry/PalomarTemplate.

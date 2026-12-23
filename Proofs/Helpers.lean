@@ -9,7 +9,7 @@ import Mathlib.Data.Nat.Squarefree
 # Canonical Parameterization `OddPerfectParams` and `nthLargestPrimeFactor_spec`
 
 Self-contained standalone foundation for the Palomar package `odd_perfect_top_primes`
-(zero custom global typeclass instances, pure `ℕ`).
+(zero custom global typeclass instances; imports `Proofs.SylvesterOmega`).
 -/
 
 public section

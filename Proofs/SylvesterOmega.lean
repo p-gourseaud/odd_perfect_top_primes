@@ -16,14 +16,14 @@ Self-contained proof of Sylvester's theorem `ω(n) ≥ 5` (1888).
 
 Proof outline:
 - **Block A**: Euler foundation, parity, and prime-factor closure of `σ(q ^ e)` and `p + 1`;
-- **Block B**: abundancy bounds purely over `ℕ` (`∏ (q - 1) / q`, exact bound at a prime,
+- **Block B**: abundancy bounds over `ℕ` (`∏ (q - 1) / q`, exact bound at a prime,
   lower bound over a subset of prime factors);
-- **Block C**: elementary Zsigmondy-type lemma for an odd prime divisor `d ∣ e + 1`;
-- **Block D**: analysis modulo `5` and grand dichotomy for `{3, 5, q₃, q₄}`;
+- **Block C**: elementary Zsigmondy-type lemma for an odd prime divisor `d ∣ e + 1`
+  (using finite-field modular arithmetic in `ZMod`);
+- **Block D**: analysis modulo `5` and grand dichotomy for `{3, 5, q₃, q₄}`
+  (using `ZMod`, `interval_cases`, and `decide` finite case checks);
 - **Block E**: elimination of the cases `3 ∤ N`, `ω(N) ≤ 3`, `{3, 7, q₃, q₄}`, `{3, 5, 11, q₄}`,
   `{3, 5, 13, q₄}`, `{3, 5, q₃, q₄}` (`17 ≤ q₃ < q₄`), and final synthesis.
-
-Cf. `literature/1888_Sylvester_Odd-Perfect-Prime-Factors.md`.
 -/
 
 public section

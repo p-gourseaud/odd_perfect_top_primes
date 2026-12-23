@@ -8,11 +8,11 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# Unconditional Top-Primes Engine (`α = 1`, Pure `ℕ`)
+# Unconditional Top-Primes Engine (`α = 1`, Elementary `ℕ`)
 
-Purely natural-number (`ℕ`, completely elementary, unconditional, and fully proved)
-core engine for unconditional upper bounds on the largest prime factors of an odd perfect number
-with Euler exponent `α = 1`:
+Elementary natural-number (no real numbers; uses `decide`/`norm_num` for finite arithmetic
+checks and imports `Proofs.SylvesterOmega` for `ω(n) ≥ 5`) core engine for unconditional
+upper bounds on the largest prime factors of an odd perfect number with Euler exponent `α = 1`:
 
 1. **Block 0 (`pow_lift_two_bound`, `pow_lift_two_bound_mul`)**:
    exponent-lifting helpers for bounds of the shape `c_num * a ^ r < c_den * n ^ s`.
@@ -1832,7 +1832,7 @@ private theorem parity_elim_case5_tpe {q r₁ a₁ r₂ a₂ B t t_B t₁ t₂ :
     by_contra hge
     exact not_lt_of_ge (Nat.pow_le_pow_left (Nat.le_of_not_lt hge) 2) hsq_lt
 
-/-- **[Block 3 — Theorem 4 (Complete 5-subcase parity elimination, pure `ℕ`)]**:
+/-- **[Block 3 — Theorem 4 (Complete 5-subcase parity elimination)]**:
 Whenever `P.α = 1`, `q ∈ P.m.primeFactors`, `P.m.factorization q = 1`, `P.p ∣ q ^ 2 + q + 1`,
 and `q < P.p`, we have `q < 2 * (σ 1 ((P.m / q) ^ 2) / q ^ 2) ^ 4`. -/
 theorem parity_elimination_q_lt_two_t_pow_four {n q : ℕ} (hodd : Odd n) (hperf : Nat.Perfect n)

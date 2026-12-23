@@ -19,10 +19,7 @@ of an odd perfect number `n = p ^ α * m ^ 2` satisfies `r ^ 3 < 3 * n`:
   congruence `q ^ c ∣ (q - 1) * k - 1`;
 - Step 5 (`alpha_one_euler_prime_sq_lt_three_mul_m_sq`): for `α = 1` (`n = p * m ^ 2`),
   `p ^ 2 < 3 * m ^ 2` (essentially exploiting the primality of `p`);
-- Step 6 (`prime_factor_cube_lt_three_mul` & `acquaah_konyagin_upper_bound`): synthesis and
-  synthesis.
-
-Cf. `literature/2012_Acquaah-Konyagin_Largest-Prime-Factor-Upper-Bound.md`.
+- Step 6 (`prime_factor_cube_lt_three_mul` & `acquaah_konyagin_upper_bound`): final synthesis.
 -/
 
 public section

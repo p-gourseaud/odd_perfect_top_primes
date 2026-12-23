@@ -7,17 +7,14 @@ import Mathlib.Tactic.Ring
 /-!
 # Unconditional Upper Bound on the Product of the Three Largest Prime Factors
 
-Proves unconditionally and purely over `ℕ` (completely elementary, without real numbers) the
-world-record exponent `29 / 50 = 0.58000` for the product of the three largest prime factors
-`P₁(n) * P₂(n) * P₃(n)` of any odd perfect number `n`, strictly improving the Bibby–Vyncke–Zelinsky
+Proves unconditionally (over `ℕ` with `decide`/`norm_num` finite checks and importing
+`Proofs.TopPrimesEngine` / `Proofs.SylvesterOmega`; zero real numbers) the exponent
+`29 / 50 = 0.58000` for the product of the three largest prime factors
+`P₁(n) * P₂(n) * P₃(n)` of any odd perfect number `n`, lowering the Bibby–Vyncke–Zelinsky
 (2021) exponent `3 / 5 = 0.60000`:
 
-1. `odd_perfect_top_three_primes_prod_lt`:
-   `(P₁(n) * P₂(n) * P₃(n)) ^ 50 < 2 ^ 50 * n ^ 29` (`29 / 50 = 0.58000`).
-2. `odd_perfect_top_three_primes_prod_lt_18_31`:
-   `(P₁(n) * P₂(n) * P₃(n)) ^ 31 < 2 ^ 31 * n ^ 18` (`18 / 31 ≈ 0.58065`).
-3. `odd_perfect_top_three_primes_prod_lt_7_12`:
-   `(P₁(n) * P₂(n) * P₃(n)) ^ 12 < 2 ^ 12 * n ^ 7` (`7 / 12 ≈ 0.58333`).
+- `odd_perfect_top_three_primes_prod_lt`:
+  `(P₁(n) * P₂(n) * P₃(n)) ^ 50 < 2 ^ 50 * n ^ 29` (`29 / 50 = 0.58000`).
 -/
 
 public section
@@ -1130,11 +1127,11 @@ private theorem case7_p_eq_P1_gen_P2_ttp {n P₁ P₂ P₃ : ℕ} (hodd : Odd n)
       exact case7b_e3_eq_one_ttp hperf P hP₂_pr hP₂_odd hP₃_odd hP₃_lt_P₂ hp1 hm'_pos
         hP₃_m' he3_1 hpk hk1 hσm'_eq ht3 h2n hP₂_lt_2t4
 
-/-! ### Block 4 — Exported unconditional world-record theorems -/
+/-! ### Block 4 — Exported unconditional top-three-primes theorem -/
 
-/-- **Unconditional World-Record Top-Three-Primes Product Bound (`29 / 50 = 0.58000`)**:
+/-- **Unconditional Top-Three-Primes Product Bound (`29 / 50 = 0.58000`)**:
 for every odd perfect number `n`, the three largest prime factors satisfy
-`(P₁(n) * P₂(n) * P₃(n)) ^ 50 < 2 ^ 50 * n ^ 29`, strictly improving the
+`(P₁(n) * P₂(n) * P₃(n)) ^ 50 < 2 ^ 50 * n ^ 29`, lowering the
 Bibby–Vyncke–Zelinsky (2021) exponent `3 / 5 = 0.60000`. -/
 theorem odd_perfect_top_three_primes_prod_lt (n : ℕ) (hodd : Odd n) (hperf : Nat.Perfect n) :
     (nthLargestPrimeFactor n 1 * nthLargestPrimeFactor n 2 * nthLargestPrimeFactor n 3) ^ 50 <
@@ -1170,23 +1167,5 @@ theorem odd_perfect_top_three_primes_prod_lt (n : ℕ) (hodd : Odd n) (hperf : N
   · exact case1_not_euler_ttp hperf P hP₁_mem hP₂_mem hP₃_mem
       hP₃_lt_P₂ hP₂_lt_P₁ (fun h ↦ hmem (Or.inl h)) (fun h ↦ hmem (Or.inr (Or.inl h)))
       (fun h ↦ hmem (Or.inr (Or.inr h)))
-
-/-- **Clean `18 / 31` Corollary (`18 / 31 ≈ 0.58065 < 3 / 5`)**:
-for every odd perfect number `n`,
-`(P₁(n) * P₂(n) * P₃(n)) ^ 31 < 2 ^ 31 * n ^ 18`. -/
-theorem odd_perfect_top_three_primes_prod_lt_18_31 (n : ℕ) (hodd : Odd n) (hperf : Nat.Perfect n) :
-    (nthLargestPrimeFactor n 1 * nthLargestPrimeFactor n 2 * nthLargestPrimeFactor n 3) ^ 31 <
-      2 ^ 31 * n ^ 18 :=
-  pow_lift_two_bound hperf.2 (by decide)
-    (odd_perfect_top_three_primes_prod_lt n hodd hperf) (by decide)
-
-/-- **Clean `7 / 12` Corollary (`7 / 12 ≈ 0.58333 < 3 / 5`)**:
-for every odd perfect number `n`,
-`(P₁(n) * P₂(n) * P₃(n)) ^ 12 < 2 ^ 12 * n ^ 7`. -/
-theorem odd_perfect_top_three_primes_prod_lt_7_12 (n : ℕ) (hodd : Odd n) (hperf : Nat.Perfect n) :
-    (nthLargestPrimeFactor n 1 * nthLargestPrimeFactor n 2 * nthLargestPrimeFactor n 3) ^ 12 <
-      2 ^ 12 * n ^ 7 :=
-  pow_lift_two_bound hperf.2 (by decide)
-    (odd_perfect_top_three_primes_prod_lt n hodd hperf) (by decide)
 
 end Proofs

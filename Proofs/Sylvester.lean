@@ -6,8 +6,6 @@ public import Proofs.Euler
 # Proof of Sylvester's Theorem (1888): `105 ∤ N`
 
 Self-contained proof of Sylvester's theorem `105 ∤ n` (1888).
-
-Cf. `literature/1888_Sylvester_Odd-Perfect-Prime-Factors.md`.
 -/
 
 public section
