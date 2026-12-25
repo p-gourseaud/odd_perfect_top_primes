@@ -1,10 +1,11 @@
 # Unconditional Upper Bounds on the Products of the Two and Three Largest Prime Factors of Odd Perfect Numbers
 
 [![CI](https://github.com/p-gourseaud/odd_perfect_top_primes/actions/workflows/ci.yml/badge.svg)](https://github.com/p-gourseaud/odd_perfect_top_primes/actions/workflows/ci.yml)
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-24-000286.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000286)
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.37.0-3B82F6)](lean-toolchain)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-2EA44F)](LICENSE)
 
-Standalone, unconditional Lean 4 (`v4.37.0`) + Mathlib formalization lowering the unconditional upper-bound exponents on the products of the two and three largest prime divisors $P_1(n) > P_2(n) > P_3(n)$ of any odd perfect number $n$ by $1/50 = 0.02$ (and lowering Acquaah–Konyagin's $1/3$ exponent on $P_1(n)$ to $8/25 = 0.32$ under a squarefree-component Euler generator), packaged for `lake comparator` verification and registration on [Palomar](https://palomar-registry.org/) ([submission form](https://submit.palomar-registry.org/)).
+Standalone, unconditional Lean 4 (`v4.37.0`) + Mathlib formalization lowering the unconditional upper-bound exponents on the products of the two and three largest prime divisors $P_1(n) > P_2(n) > P_3(n)$ of any odd perfect number $n$ by $1/50 = 0.02$ (and lowering Acquaah–Konyagin's $1/3$ exponent on $P_1(n)$ to $8/25 = 0.32$ under a squarefree-component Euler generator), verified via `lake comparator` (Lean's kernel, `con-ron`, and `nanoda`) and **registered on [Palomar](https://palomar-registry.org/) as [`PALOMAR-2026-12-24-000286`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000286)** (`v1`, 24 December 2026; Mathlib-only statement dependencies; [submission form](https://submit.palomar-registry.org/)).
 
 This proof first appeared in the author's parent Lean 4 repository [`p-gourseaud/perfect-number`](https://github.com/p-gourseaud/perfect-number) (commit `bfae8c1bbf21d31c5dac8f511cf7b5619291aa99`, files `strategy/Strategy/Proofs/TopPrimesEngine.lean`, `TopTwoPrimes.lean`, and `TopThreePrimes.lean`, archived at Zenodo DOI [`10.5281/zenodo.25443766`](https://doi.org/10.5281/zenodo.25443766)). The present repository extracts only its minimal 8-module unconditional dependency closure for standalone `lake comparator` verification.
 
@@ -27,7 +28,7 @@ All statements in [`Challenge.lean`](Challenge.lean) use exclusively standard Ma
 | $P_1(n)\,P_2(n)\,P_3(n)$ | $(2n)^{3/5}$ (Bibby–Vyncke–Zelinsky, *Integers* 21, 2021) | **$2\,n^{29/50}$** | $0.6000 \to \mathbf{0.5800}$ ($n > 2^{20}$) |
 | $P_1(n)$ ($\alpha=1, e_q=1$) | $(3n)^{1/3}$ (Acquaah–Konyagin, *IJNT* 8, 2012) | **$2\,n^{8/25}$** | $0.3333 \to \mathbf{0.3200}$ ($n \ge 44{,}588{,}032{,}274$) |
 
-Literature was compared against Sylvester (1888), Acquaah–Konyagin (2012), Zelinsky (2019), and Bibby–Vyncke–Zelinsky (2021); no claim of exhaustive literature coverage beyond these cited works is made. As a sanity check against spoofs, Descartes' odd spoof $198{,}585{,}576{,}189 = 3^2 \cdot 7^2 \cdot 11^2 \cdot 13^2 \cdot 22021$ has composite pseudo-Euler factor $22021 = 19^2 \cdot 61$ violating $2^{25} N^8 < 22021^{25}$ (and dividing none of $q^2+q+1$ for $q \in \{3,7,11,13\}$), reflecting that the $8/25$ proof relies on genuine primality of $p$ in $p \mid \sigma(m^2)$.
+Literature was compared against Sylvester (1888), Acquaah–Konyagin (2012), Zelinsky (2019), and Bibby–Vyncke–Zelinsky (2021); no claim of exhaustive literature coverage beyond these cited works is made. As a sanity check against spoofs, Descartes' odd spoof $N = 198{,}585{,}576{,}189 = 3^2 \cdot 7^2 \cdot 11^2 \cdot 13^2 \cdot 22021$ has composite pseudo-Euler factor $22021 = 19^2 \cdot 61$ violating $22021^{25} < 2^{25} N^8$ (indeed $2^{25} N^8 < 22021^{25}$, and $22021$ divides none of $q^2+q+1$ for $q \in \{3,7,11,13\}$), reflecting that the $8/25$ proof relies on genuine primality of $p$ in $p \mid \sigma(m^2)$.
 
 ## Proof Architecture
 
@@ -58,6 +59,20 @@ ruby scripts/validate-formalization.rb
 lake exe cache get
 lake build Challenge Solution
 ./scripts/verify-comparator.sh
+```
+
+## Citation
+
+If you cite the registered Palomar record (`v1`, 24 December 2026), use:
+
+```bibtex
+@misc{palomar-2026-12-24-000286-v1,
+  author = {{Pierre Gourseaud}},
+  title = {{Unconditional Upper Bounds on the Products of the Two and Three Largest Prime Factors of Odd Perfect Numbers}},
+  year = {2026},
+  howpublished = {Palomar, PALOMAR-2026-12-24-000286 v1},
+  url = {https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000286&version=1},
+}
 ```
 
 ## AI Assistance Disclosure & License
